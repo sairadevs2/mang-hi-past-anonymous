@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading...</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      font-family: 'Poppins', sans-serif;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Rotating ring around logo */
+    .logo-wrapper {
+      position: relative;
+      width: 140px;
+      height: 140px;
+    }
+
+    .logo-ring {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 4px solid rgba(255,255,255,0.5);
+      border-top: 4px solid #fff;
+      border-radius: 50%;
+      animation: rotate 1.5s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Logo Image */
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: url('manghi-past.jpg') center/cover no-repeat;
+      box-shadow: 0 0 30px rgba(255,255,255,0.6);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Loading Text Animation */
+    .loading-text {
+      margin-top: 2rem;
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 2px;
+      animation: fadeInOut 1.5s infinite;
+      text-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-10px); }
+    }
+
+    /* Fade-out effect */
+    body.fade-out {
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="logo-wrapper">
+    <div class="logo-ring"></div>
+    <div class="logo"></div>
+  </div>
+  <p class="loading-text">Loading...</p>
+
+  <script>
+    // Fade out before redirect
+    setTimeout(() => {
+      document.body.classList.add('fade-out');
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 1000); // wait for fade-out
+    }, 2000); // loading duration
+  </script>
+</body>
+</html>
